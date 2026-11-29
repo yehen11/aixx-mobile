@@ -14,7 +14,6 @@ import '../modules/profile/view/screens/profile_screen.dart';
 import '../modules/certificate/view/screens/certificate_screen.dart';
 import '../routes/app_routes.dart';
 import '../modules/course/view/screens/course_detail_screen.dart';
-import '../modules/course/view/screens/course_contents_screen.dart';
 import '../modules/course/model/course_model.dart';
 import '../modules/quiz/view/screens/quiz_session_screen.dart';
 import '../modules/quiz/view/screens/module_results_screen.dart';
@@ -24,6 +23,13 @@ import '../modules/quiz/view/screens/study_material_screen.dart';
 import '../modules/quiz/view/screens/final_assessment_screen.dart';
 import '../modules/quiz/view/screens/final_assessment_results_screen.dart';
 import '../modules/certificate/view/screens/certificate_detail_screen.dart';
+import '../modules/curriculum/view/screens/course_entry_screen.dart';
+import '../modules/curriculum/view/screens/acknowledgement_screen.dart';
+import '../modules/curriculum/view/screens/lesson_screen.dart';
+import '../modules/curriculum/view/screens/knowledge_checks_screen.dart';
+import '../modules/curriculum/view/screens/scenarios_screen.dart';
+import '../modules/curriculum/view/screens/summary_screen.dart';
+import '../services/providers/curriculum_provider.dart';
 
 GoRouter getRouter(String initialRoute) {
   return GoRouter(
@@ -44,7 +50,7 @@ GoRouter getRouter(String initialRoute) {
         path: AppRoutes.courseContents,
         builder: (context, state) {
           final course = state.extra as CourseModel;
-          return CourseContentsScreen(course: course);
+          return CourseEntryScreen(course: course);
         },
       ),
       GoRoute(
@@ -56,6 +62,32 @@ GoRouter getRouter(String initialRoute) {
             args: args,
           );
         },
+      ),
+
+      GoRoute(
+        path: AppRoutes.acknowledgement,
+        builder: (context, state) =>
+            AcknowledgementScreen(args: state.extra as AcknowledgementArgs),
+      ),
+      GoRoute(
+        path: AppRoutes.curriculumLesson,
+        builder: (context, state) =>
+            LessonScreen(args: state.extra as ModuleArgs),
+      ),
+      GoRoute(
+        path: AppRoutes.curriculumKnowledgeChecks,
+        builder: (context, state) =>
+            KnowledgeChecksScreen(args: state.extra as ModuleArgs),
+      ),
+      GoRoute(
+        path: AppRoutes.curriculumScenarios,
+        builder: (context, state) =>
+            ScenariosScreen(args: state.extra as ModuleArgs),
+      ),
+      GoRoute(
+        path: AppRoutes.curriculumSummary,
+        builder: (context, state) =>
+            SummaryScreen(args: state.extra as ModuleArgs),
       ),
 
       GoRoute(

@@ -36,6 +36,21 @@ class CourseApi {
           thumbnailUrl: null,
           icon: Icons.auto_awesome,
         ),
+          CourseModel(
+          id: 14,
+          slug: 'aircraft-load-control-level-1',
+          title: 'Level 1 Certificate in Aircraft Load Control Fundamentals',
+          description: 'Structured professional course (mock data).',
+          subTitle: 'Level 1 Certificate',
+          isFree: false,
+          badges: const ['Certificate', 'Level 1'],
+          modulesCount: 3,
+          totalMcqsCount: 18,
+          highlights: const ['Load control role', 'Mass and balance', 'Scenarios'],
+          thumbnailUrl: null,
+          icon: Icons.flight,
+          type: 'certification',
+        ),
       ];
     }
 
