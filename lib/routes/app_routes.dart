@@ -23,4 +23,9 @@ class AppRoutes {
   static const String finalAssessment = '/final-assessment';
   static const String finalAssessmentResults = '/final-assessment-results';
   static const String certificateDetail = '/certificate-detail';
+  static const String acknowledgement = '/acknowledgement';
+  static const String curriculumLesson = '/curriculum-lesson';
+  static const String curriculumKnowledgeChecks = '/curriculum-knowledge-checks';
+  static const String curriculumScenarios = '/curriculum-scenarios';
+  static const String curriculumSummary = '/curriculum-summary';
 }
