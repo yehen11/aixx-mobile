@@ -10,6 +10,26 @@ import '../../modules/curriculum/model/curriculum_model.dart';
 import '../../modules/curriculum/model/knowledge_check_model.dart';
 import '../../modules/curriculum/model/lesson_model.dart';
 import '../../modules/curriculum/model/module_steps_model.dart';
+import '../../modules/curriculum/model/next_step_model.dart';
+
+/// What the learner should do next (GET /me/next-steps), for the Quiz tab.
+/// A 404 gives an empty list, so the tab keeps working while the endpoint is
+/// not deployed yet, or when the learner has not started a structured course.
+/// Any other error is rethrown so the tab can show a retry.
+final nextStepsProvider =
+    FutureProvider.autoDispose<NextStepsModel>((ref) async {
+  try {
+    final response =
+        await ref.read(curriculumRepositoryProvider).getNextSteps();
+
+    return NextStepsModel.fromJson(response.data as Map<String, dynamic>);
+  } on DioException catch (e) {
+    if (e.response?.statusCode == 404) {
+      return const NextStepsModel(items: [], reminder: '');
+    }
+    rethrow;
+  }
+});
 
 final curriculumApiProvider = Provider<ICurriculumApi>((ref) {
   if (useTestMode) {
@@ -99,6 +119,7 @@ class LessonNotifier
     if (current != null) {
       state = AsyncData(current.withSteps(steps));
     }
+    ref.invalidate(nextStepsProvider);
     return steps;
   }
 }

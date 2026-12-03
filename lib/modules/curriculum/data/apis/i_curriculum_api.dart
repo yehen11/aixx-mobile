@@ -49,4 +49,6 @@ abstract class ICurriculumApi {
   /// POST /courses/{slug}/acknowledge  (auth required)
   /// Body: {"accepted": true}
   Future<Response> acknowledge(String slug);
+
+  Future<Response> getNextSteps({String? course});
 }

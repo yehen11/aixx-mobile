@@ -206,12 +206,28 @@ class _CheckCard extends ConsumerStatefulWidget {
 class _CheckCardState extends ConsumerState<_CheckCard> {
   final TextEditingController _controller = TextEditingController();
   bool _busy = false;
+  bool _editing = false;
   String? _error;
 
   @override
   void dispose() {
     _controller.dispose();
     super.dispose();
+  }
+
+  void _startEdit() {
+    _controller.text = widget.check.yourAnswer ?? '';
+    setState(() {
+      _editing = true;
+      _error = null;
+    });
+  }
+
+  void _cancelEdit() {
+    setState(() {
+      _editing = false;
+      _error = null;
+    });
   }
 
   Future<void> _submit() async {
@@ -221,16 +237,28 @@ class _CheckCardState extends ConsumerState<_CheckCard> {
       return;
     }
 
+    // Nothing changed: no need to call the server.
+    if (_editing && text == (widget.check.yourAnswer ?? '').trim()) {
+      _cancelEdit();
+      return;
+    }
+
     setState(() {
       _busy = true;
       _error = null;
     });
 
     try {
+      // A second submission replaces the first (the server keeps the history
+      // and the latest answer counts). The list updates from the response.
       await ref
           .read(knowledgeChecksProvider(widget.args).notifier)
           .answer(widget.check.id, text);
-      // The list updates from the response and rebuilds this card as answered.
+      if (!mounted) return;
+      setState(() {
+        _busy = false;
+        _editing = false;
+      });
     } catch (e) {
       if (!mounted) return;
       setState(() {
@@ -240,9 +268,37 @@ class _CheckCardState extends ConsumerState<_CheckCard> {
     }
   }
 
+  InputDecoration get _fieldDecoration => InputDecoration(
+        hintText: 'Write your answer...',
+        hintStyle: TextStyle(color: mutedTextColor),
+        counterStyle: TextStyle(color: mutedTextColor, fontSize: 11),
+        filled: true,
+        fillColor: canvasBase,
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(kCardRadius),
+          borderSide: BorderSide(color: glossOutline),
+        ),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(kCardRadius),
+          borderSide: BorderSide(color: glossOutline),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(kCardRadius),
+          borderSide: BorderSide(color: actionHighlight),
+        ),
+      );
+
+  Widget _spinner() => const SizedBox(
+        width: 18,
+        height: 18,
+        child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
+      );
+
   @override
   Widget build(BuildContext context) {
     final check = widget.check;
+    final hasSuggested =
+        check.suggestedAnswer != null && check.suggestedAnswer!.isNotEmpty;
 
     return Container(
       width: double.infinity,
@@ -285,14 +341,15 @@ class _CheckCardState extends ConsumerState<_CheckCard> {
             ),
           ),
           const SizedBox(height: 12),
-          if (check.answered) ...[
+
+          // Answered and not editing: show both answers and an Edit button.
+          if (check.answered && !_editing) ...[
             _AnswerBlock(
               label: 'Your answer',
               text: check.yourAnswer ?? '',
               color: onSurfaceColor,
             ),
-            if (check.suggestedAnswer != null &&
-                check.suggestedAnswer!.isNotEmpty) ...[
+            if (hasSuggested) ...[
               const SizedBox(height: 10),
               _AnswerBlock(
                 label: 'Suggested answer',
@@ -300,7 +357,29 @@ class _CheckCardState extends ConsumerState<_CheckCard> {
                 color: successColor,
               ),
             ],
+            const SizedBox(height: 6),
+            Align(
+              alignment: Alignment.centerLeft,
+              child: TextButton.icon(
+                onPressed: _startEdit,
+                icon: Icon(Icons.edit_outlined,
+                    size: 16, color: actionHighlight),
+                label: Text(
+                  'Edit answer',
+                  style: TextStyle(color: actionHighlight, fontSize: 13),
+                ),
+              ),
+            ),
           ] else ...[
+            // Editing: keep the suggested answer visible to compare with.
+            if (check.answered && hasSuggested) ...[
+              _AnswerBlock(
+                label: 'Suggested answer',
+                text: check.suggestedAnswer!,
+                color: successColor,
+              ),
+              const SizedBox(height: 10),
+            ],
             TextField(
               controller: _controller,
               enabled: !_busy,
@@ -309,61 +388,63 @@ class _CheckCardState extends ConsumerState<_CheckCard> {
               maxLength: _kMaxAnswerLength,
               style: TextStyle(color: onSurfaceColor, fontSize: 14),
               cursorColor: actionHighlight,
-              decoration: InputDecoration(
-                hintText: 'Write your answer...',
-                hintStyle: TextStyle(color: mutedTextColor),
-                counterStyle: TextStyle(color: mutedTextColor, fontSize: 11),
-                filled: true,
-                fillColor: canvasBase,
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(kCardRadius),
-                  borderSide: BorderSide(color: glossOutline),
-                ),
-                enabledBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(kCardRadius),
-                  borderSide: BorderSide(color: glossOutline),
-                ),
-                focusedBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(kCardRadius),
-                  borderSide: BorderSide(color: actionHighlight),
-                ),
-              ),
+              decoration: _fieldDecoration,
             ),
             if (_error != null) ...[
               const SizedBox(height: 4),
               Text(_error!, style: TextStyle(color: errorColor, fontSize: 12)),
             ],
             const SizedBox(height: 10),
-            SizedBox(
-              height: 44,
-              child: ElevatedButton(
-                onPressed: _busy ? null : _submit,
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: actionHighlight,
-                  foregroundColor: Colors.white,
-                  disabledBackgroundColor:
-                      actionHighlight.withValues(alpha: 0.3),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(kCardRadius),
-                  ),
-                ),
-                child: _busy
-                    ? const SizedBox(
-                        width: 18,
-                        height: 18,
-                        child: CircularProgressIndicator(
-                          strokeWidth: 2,
-                          color: Colors.white,
+            Row(
+              children: [
+                if (_editing) ...[
+                  Expanded(
+                    child: SizedBox(
+                      height: 44,
+                      child: OutlinedButton(
+                        onPressed: _busy ? null : _cancelEdit,
+                        style: OutlinedButton.styleFrom(
+                          side: BorderSide(color: glossOutline),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(kCardRadius),
+                          ),
                         ),
-                      )
-                    : const Text(
-                        'Submit answer',
-                        style: TextStyle(
-                          fontWeight: FontWeight.w600,
-                          fontSize: 13,
+                        child: Text(
+                          'Cancel',
+                          style: TextStyle(color: onSurfaceColor),
                         ),
                       ),
-              ),
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                ],
+                Expanded(
+                  child: SizedBox(
+                    height: 44,
+                    child: ElevatedButton(
+                      onPressed: _busy ? null : _submit,
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: actionHighlight,
+                        foregroundColor: Colors.white,
+                        disabledBackgroundColor:
+                            actionHighlight.withValues(alpha: 0.3),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(kCardRadius),
+                        ),
+                      ),
+                      child: _busy
+                          ? _spinner()
+                          : Text(
+                              _editing ? 'Save answer' : 'Submit answer',
+                              style: const TextStyle(
+                                fontWeight: FontWeight.w600,
+                                fontSize: 13,
+                              ),
+                            ),
+                    ),
+                  ),
+                ),
+              ],
             ),
           ],
         ],

@@ -37,4 +37,8 @@ class CurriculumRepository {
   Future<Response> acknowledge(String slug) {
     return _api.acknowledge(slug);
   }
+
+    Future<Response> getNextSteps({String? course}) {
+    return _api.getNextSteps(course: course);
+  }
 }

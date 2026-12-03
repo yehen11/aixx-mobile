@@ -521,4 +521,41 @@ class MockCurriculumApi implements ICurriculumApi {
       },
     });
   }
+
+    @override
+  Future<Response> getNextSteps({String? course}) async {
+    await _delay();
+    const path = '/me/next-steps';
+    final courseJson = {'id': 14, 'name': _courseName, 'slug': _slug};
+
+    return _ok(path, {
+      'success': true,
+      'count': 3,
+      'data': [
+        {
+          'type': 'continue_module',
+          'title': 'Continue Module 1: ${_modules.first['title']}',
+          'course': courseJson,
+          'module_index': 1,
+          'url': '/api/courses/$_slug/modules/1/lesson',
+        },
+        {
+          'type': 'revise',
+          'title': 'Revise Terminology',
+          'course': courseJson,
+          'competency_area': 'Terminology',
+          'module_indexes': [2],
+        },
+        {
+          'type': 'next_level_coming_soon',
+          'title': 'Level 2 is coming soon',
+          'course': courseJson,
+        },
+      ],
+      'reminder':
+          'Course completion builds foundation knowledge only. Live operational '
+              'work still requires employer-specific training, approved data, '
+              'supervised competency assessment and authorisation.',
+    });
+  }
 }
