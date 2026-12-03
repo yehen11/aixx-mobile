@@ -59,4 +59,13 @@ class CurriculumApi implements ICurriculumApi {
       data: {'accepted': true},
     );
   }
+
+    @override
+  Future<Response> getNextSteps({String? course}) {
+    return ApiClient.dio.get(
+      '/me/next-steps',
+      queryParameters:
+          (course == null || course.isEmpty) ? null : {'course': course},
+    );
+  }
 }

@@ -46,16 +46,20 @@ class DashboardScreen extends ConsumerWidget {
                       ],
                     ),
                     Image.asset('assets/images/aixx_logo.png', height: 30),
-                    Container(
-                      padding: const EdgeInsets.all(8),
-                      decoration: BoxDecoration(
-                        color: surfaceCards,
-                        shape: BoxShape.circle,
-                        border: Border.all(color: glossOutline),
-                      ),
-                      child: Icon(Icons.notifications_outlined,
-                          color: mutedTextColor, size: 18),
-                    ),
+                    InkWell(
+  customBorder: const CircleBorder(),
+  onTap: () => context.push(AppRoutes.notifications),
+  child: Container(
+    padding: const EdgeInsets.all(8),
+    decoration: BoxDecoration(
+      color: surfaceCards,
+      shape: BoxShape.circle,
+      border: Border.all(color: glossOutline),
+    ),
+    child: Icon(Icons.notifications_outlined,
+        color: mutedTextColor, size: 18),
+  ),
+),
                   ],
                 ),
               ),

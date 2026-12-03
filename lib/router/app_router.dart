@@ -30,6 +30,7 @@ import '../modules/curriculum/view/screens/knowledge_checks_screen.dart';
 import '../modules/curriculum/view/screens/scenarios_screen.dart';
 import '../modules/curriculum/view/screens/summary_screen.dart';
 import '../services/providers/curriculum_provider.dart';
+import '../modules/notifications/view/screens/notifications_screen.dart';
 
 GoRouter getRouter(String initialRoute) {
   return GoRouter(
@@ -88,6 +89,11 @@ GoRouter getRouter(String initialRoute) {
         path: AppRoutes.curriculumSummary,
         builder: (context, state) =>
             SummaryScreen(args: state.extra as ModuleArgs),
+      ),
+
+            GoRoute(
+        path: AppRoutes.notifications,
+        builder: (context, state) => const NotificationsScreen(),
       ),
 
       GoRoute(
