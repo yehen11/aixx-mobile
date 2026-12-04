@@ -5,7 +5,6 @@ import 'package:go_router/go_router.dart';
 import '../../../../routes/app_routes.dart';
 import '../../../../services/providers/curriculum_provider.dart';
 import '../../../../themes/utils.dart';
-import '../../../quiz/view/screens/quiz_session_screen.dart' show QuizSessionArgs;
 import '../../model/lesson_model.dart';
 import '../../model/module_steps_model.dart';
 
@@ -60,16 +59,9 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
         context.push(AppRoutes.curriculumSummary, extra: _args);
         break;
       case ModuleStep.assess:
-        // The existing module quiz. It completes the 'assess' step on the
-        // server when the learner passes.
-        context.push(
-          AppRoutes.quizSession,
-          extra: QuizSessionArgs(
-            courseSlug: _args.slug,
-            moduleIndex: _args.moduleIndex,
-            moduleTitle: lesson.title,
-          ),
-        );
+        // The attempt-based module quiz. It completes the 'assess' step on
+        // the server when the learner passes.
+        context.push(AppRoutes.moduleQuizAttempt, extra: _args);
         break;
       default:
         break;

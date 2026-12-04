@@ -29,4 +29,6 @@ class AppRoutes {
   static const String curriculumScenarios = '/curriculum-scenarios';
   static const String curriculumSummary = '/curriculum-summary';
   static const String notifications = '/notifications';
+  static const String moduleQuizAttempt = '/module-quiz-attempt';
+static const String moduleAttemptResults = '/module-attempt-results';
 }
