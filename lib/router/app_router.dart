@@ -31,6 +31,9 @@ import '../modules/curriculum/view/screens/scenarios_screen.dart';
 import '../modules/curriculum/view/screens/summary_screen.dart';
 import '../services/providers/curriculum_provider.dart';
 import '../modules/notifications/view/screens/notifications_screen.dart';
+import '../modules/quiz/model/module_quiz_attempt_model.dart';
+import '../modules/quiz/view/screens/module_attempt_screen.dart';
+import '../modules/quiz/view/screens/module_attempt_results_screen.dart';
 
 GoRouter getRouter(String initialRoute) {
   return GoRouter(
@@ -89,6 +92,18 @@ GoRouter getRouter(String initialRoute) {
         path: AppRoutes.curriculumSummary,
         builder: (context, state) =>
             SummaryScreen(args: state.extra as ModuleArgs),
+      ),
+
+            GoRoute(
+        path: AppRoutes.moduleQuizAttempt,
+        builder: (context, state) =>
+            ModuleAttemptScreen(args: state.extra as ModuleArgs),
+      ),
+      GoRoute(
+        path: AppRoutes.moduleAttemptResults,
+        builder: (context, state) => ModuleAttemptResultsScreen(
+          response: state.extra as ModuleQuizAttemptResponse,
+        ),
       ),
 
             GoRoute(
