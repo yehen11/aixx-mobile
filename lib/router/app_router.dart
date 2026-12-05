@@ -38,6 +38,9 @@ import '../modules/quiz/model/certification_model.dart';
 import '../modules/quiz/view/screens/certification_intro_screen.dart';
 import '../modules/quiz/view/screens/certification_exam_screen.dart';
 import '../modules/quiz/view/screens/certification_results_screen.dart';
+import '../modules/competency/view/screens/competency_profile_screen.dart';
+import '../modules/roadmap/view/screens/roadmap_screen.dart';
+import '../modules/roadmap/view/screens/roadmap_setup_screen.dart';
 
 GoRouter getRouter(String initialRoute) {
   return GoRouter(
@@ -70,6 +73,20 @@ GoRouter getRouter(String initialRoute) {
             args: args,
           );
         },
+      ),
+
+            GoRoute(
+        path: AppRoutes.competencyProfile,
+        builder: (context, state) => const CompetencyProfileScreen(),
+      ),
+
+            GoRoute(
+        path: AppRoutes.studyRoadmap,
+        builder: (context, state) => const RoadmapScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.roadmapSetup,
+        builder: (context, state) => const RoadmapSetupScreen(),
       ),
 
       GoRoute(

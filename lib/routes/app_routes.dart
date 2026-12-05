@@ -30,8 +30,11 @@ class AppRoutes {
   static const String curriculumSummary = '/curriculum-summary';
   static const String notifications = '/notifications';
   static const String moduleQuizAttempt = '/module-quiz-attempt';
-static const String moduleAttemptResults = '/module-attempt-results';
+  static const String moduleAttemptResults = '/module-attempt-results';
   static const String certificationIntro = '/certification-intro';
   static const String certificationExam = '/certification-exam';
   static const String certificationResults = '/certification-results';
+  static const String competencyProfile = '/competency-profile';
+  static const String studyRoadmap = '/study-roadmap';
+  static const String roadmapSetup = '/roadmap-setup';
 }

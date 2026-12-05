@@ -562,6 +562,73 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
               SizedBox(
                 width: double.infinity,
                 child: OutlinedButton(
+                  onPressed: () => context.push(AppRoutes.competencyProfile),
+                  style: OutlinedButton.styleFrom(
+                    padding: const EdgeInsets.symmetric(vertical: 14),
+                    side: BorderSide(color: glossOutline),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(kCardRadius),
+                    ),
+                  ),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Icon(
+                        Icons.insights_outlined,
+                        size: 18,
+                        color: onSurfaceColor,
+                      ),
+                      const SizedBox(width: 8),
+                      Text(
+                        'My Competency Profile',
+                        style: TextStyle(
+                          color: onSurfaceColor,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              const SizedBox(height: 12),
+
+                            const SizedBox(height: 12),
+
+              SizedBox(
+                width: double.infinity,
+                child: OutlinedButton(
+                  onPressed: () => context.push(AppRoutes.studyRoadmap),
+                  style: OutlinedButton.styleFrom(
+                    padding: const EdgeInsets.symmetric(vertical: 14),
+                    side: BorderSide(color: glossOutline),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(kCardRadius),
+                    ),
+                  ),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Icon(
+                        Icons.route_outlined,
+                        size: 18,
+                        color: onSurfaceColor,
+                      ),
+                      const SizedBox(width: 8),
+                      Text(
+                        'My Study Roadmap',
+                        style: TextStyle(
+                          color: onSurfaceColor,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+
+              SizedBox(
+                width: double.infinity,
+                child: OutlinedButton(
                   onPressed: () => context.push(
                     AppRoutes.resultsHistory,
                   ),
