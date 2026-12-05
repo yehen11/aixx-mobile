@@ -50,6 +50,11 @@ class MockModuleQuizAttemptApi implements IModuleQuizAttemptApi {
     _progress.clear();
   }
 
+    /// True once the learner has passed the quiz of this module (used by the
+  /// certification mock to decide whether the exam can start).
+  static bool isModulePassed(int moduleIndex) =>
+      _progress[moduleIndex]?['passed'] == true;
+
   // ---------------------------------------------------------------------------
   // Static mock content
   // ---------------------------------------------------------------------------

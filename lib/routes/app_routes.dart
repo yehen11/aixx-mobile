@@ -31,4 +31,7 @@ class AppRoutes {
   static const String notifications = '/notifications';
   static const String moduleQuizAttempt = '/module-quiz-attempt';
 static const String moduleAttemptResults = '/module-attempt-results';
+  static const String certificationIntro = '/certification-intro';
+  static const String certificationExam = '/certification-exam';
+  static const String certificationResults = '/certification-results';
 }
