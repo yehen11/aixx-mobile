@@ -41,6 +41,13 @@ class QuizScreen extends ConsumerWidget {
     NextStepModel step,
   ) async {
     final module = step.targetModule;
+        // The certification step opens the exam details (eligibility, rules,
+    // attempts) for that course.
+    if (step.type == NextStepType.certification &&
+        step.courseSlug.isNotEmpty) {
+      context.push(AppRoutes.certificationIntro, extra: step.courseSlug);
+      return;
+    }
 
     // continue_module and revise open the lesson of that module.
     if (module != null && step.courseSlug.isNotEmpty) {

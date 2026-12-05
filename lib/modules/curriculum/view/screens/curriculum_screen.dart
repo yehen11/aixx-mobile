@@ -37,6 +37,10 @@ class CurriculumScreen extends ConsumerWidget {
     );
   }
 
+    void _openCertification(BuildContext context) {
+    context.push(AppRoutes.certificationIntro, extra: course.slug);
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final curriculumAsync = ref.watch(curriculumProvider(course.slug));
@@ -89,6 +93,7 @@ class CurriculumScreen extends ConsumerWidget {
                         onOpenModule: (m) => _openModule(context, m),
                         onAcknowledge: () =>
                             _openAcknowledgement(context, curriculum),
+                            onOpenCertification: () => _openCertification(context),
                       );
                     },
                   ),
@@ -115,12 +120,14 @@ class _Body extends StatelessWidget {
   final CurriculumModel curriculum;
   final void Function(CurriculumModuleModel) onOpenModule;
   final VoidCallback onAcknowledge;
+  final VoidCallback onOpenCertification;
 
   const _Body({
     required this.course,
     required this.curriculum,
     required this.onOpenModule,
     required this.onAcknowledge,
+    required this.onOpenCertification,
   });
 
   @override
@@ -256,6 +263,11 @@ class _Body extends StatelessWidget {
               child: _ModuleTile(module: m, onTap: () => onOpenModule(m)),
             ),
           ),
+          // NEW:
+          const SizedBox(height: 12),
+          _SectionTitle('Certification'),
+          const SizedBox(height: 12),
+          _CertificationTile(onTap: onOpenCertification),
         ],
       ),
     );
@@ -605,6 +617,72 @@ class _ErrorView extends StatelessWidget {
               ),
               child: Text('Try again', style: TextStyle(color: onSurfaceColor)),
             ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _CertificationTile extends StatelessWidget {
+  final VoidCallback onTap;
+
+  const _CertificationTile({required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      borderRadius: BorderRadius.circular(kCardRadius),
+      onTap: onTap,
+      child: Container(
+        padding: const EdgeInsets.all(14),
+        decoration: BoxDecoration(
+          color: surfaceCards,
+          borderRadius: BorderRadius.circular(kCardRadius),
+          border: Border.all(color: glossOutline),
+        ),
+        child: Row(
+          children: [
+            Container(
+              width: 36,
+              height: 36,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: actionHighlight.withValues(alpha: 0.12),
+              ),
+              child: Icon(
+                Icons.workspace_premium_outlined,
+                size: 18,
+                color: actionHighlight,
+              ),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'Certification exam',
+                    style: TextStyle(
+                      color: onSurfaceColor,
+                      fontWeight: FontWeight.w600,
+                      fontSize: 14,
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    'See the rules, your attempts and whether you can start.',
+                    style: TextStyle(
+                      color: mutedTextColor,
+                      fontSize: 12,
+                      height: 1.3,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            Icon(Icons.chevron_right, color: mutedTextColor),
           ],
         ),
       ),

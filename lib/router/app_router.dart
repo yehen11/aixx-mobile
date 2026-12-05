@@ -34,6 +34,10 @@ import '../modules/notifications/view/screens/notifications_screen.dart';
 import '../modules/quiz/model/module_quiz_attempt_model.dart';
 import '../modules/quiz/view/screens/module_attempt_screen.dart';
 import '../modules/quiz/view/screens/module_attempt_results_screen.dart';
+import '../modules/quiz/model/certification_model.dart';
+import '../modules/quiz/view/screens/certification_intro_screen.dart';
+import '../modules/quiz/view/screens/certification_exam_screen.dart';
+import '../modules/quiz/view/screens/certification_results_screen.dart';
 
 GoRouter getRouter(String initialRoute) {
   return GoRouter(
@@ -169,6 +173,23 @@ GoRoute(
           final email = state.extra as String;
           return ResetPasswordScreen(email: email);
         },
+      ),
+
+            GoRoute(
+        path: AppRoutes.certificationIntro,
+        builder: (context, state) =>
+            CertificationIntroScreen(slug: state.extra as String),
+      ),
+      GoRoute(
+        path: AppRoutes.certificationExam,
+        builder: (context, state) =>
+            CertificationExamScreen(slug: state.extra as String),
+      ),
+      GoRoute(
+        path: AppRoutes.certificationResults,
+        builder: (context, state) => CertificationResultsScreen(
+          response: state.extra as CertificationAttemptResponse,
+        ),
       ),
 
       GoRoute(
