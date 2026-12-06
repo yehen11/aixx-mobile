@@ -69,7 +69,7 @@ class StudyMaterialScreen extends ConsumerWidget {
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
               decoration: BoxDecoration(
-                color: canvasBase.withOpacity(0.8),
+                color: canvasBase.withValues(alpha: 0.8),
                 border: Border(bottom: BorderSide(color: glossOutline)),
               ),
               child: Row(
@@ -81,7 +81,7 @@ class StudyMaterialScreen extends ConsumerWidget {
                       width: 40,
                       height: 40,
                       decoration: BoxDecoration(
-                        color: Colors.white.withOpacity(0.04),
+                        color: Colors.white.withValues(alpha: 0.04),
                         shape: BoxShape.circle,
                         border: Border.all(color: glossOutline),
                       ),

@@ -1,13 +1,13 @@
-/// Models for the learner's competency profile.
-///
-/// Source: AIXX-Mobile-API-Complete-List.docx (3 Dec 2026), section 11:
-///   GET me/competency-profile  ->  {success, count, data: [ one per course ]}
-///
-/// The doc sample only shows the status "strength" and an empty
-/// development_areas list, so the other status values and the shape of
-/// development_areas items are not known. Both are parsed defensively: the
-/// status stays a plain string, and development_areas accepts plain strings
-/// or objects with an `area` name.
+// Models for the learner's competency profile.
+//
+// Source: AIXX-Mobile-API-Complete-List.docx (3 Dec 2026), section 11:
+//   GET me/competency-profile  ->  {success, count, data: [ one per course ]}
+//
+// The doc sample only shows the status "strength" and an empty
+// development_areas list, so the other status values and the shape of
+// development_areas items are not known. Both are parsed defensively: the
+// status stays a plain string, and development_areas accepts plain strings
+// or objects with an `area` name.
 
 int? _asInt(dynamic v) => v is num ? v.toInt() : null;
 

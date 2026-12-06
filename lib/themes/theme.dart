@@ -57,7 +57,7 @@ class AppTheme {
       navigationBarTheme: NavigationBarThemeData(
         height: 64,
         backgroundColor: surfaceCards,
-        indicatorColor: actionHighlight.withOpacity(0.2),
+        indicatorColor: actionHighlight.withValues(alpha: 0.2),
         labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
       ),
       elevatedButtonTheme: ElevatedButtonThemeData(

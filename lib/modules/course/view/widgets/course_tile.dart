@@ -21,7 +21,7 @@ class CourseTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tintedTopLeft = Color.alphaBlend(
-      successColor.withOpacity(0.12),
+      successColor.withValues(alpha: 0.12),
       surfaceCards,
     );
 
@@ -43,7 +43,7 @@ class CourseTile extends StatelessWidget {
             stops: const [0.0, 0.5, 1.0],
           ),
           borderRadius: BorderRadius.circular(kCardRadius),
-          border: Border.all(color: successColor.withOpacity(0.2)),
+          border: Border.all(color: successColor.withValues(alpha: 0.2)),
         ),
         child: Stack(
           children: [
@@ -55,8 +55,8 @@ class CourseTile extends StatelessWidget {
                     begin: Alignment.topLeft,
                     end: Alignment.bottomRight,
                     colors: [
-                      Colors.white.withOpacity(0.06),
-                      Colors.white.withOpacity(0.0),
+                      Colors.white.withValues(alpha: 0.06),
+                      Colors.white.withValues(alpha: 0.0),
                     ],
                   ),
                 ),
@@ -69,9 +69,9 @@ class CourseTile extends StatelessWidget {
                   width: 36,
                   height: 36,
                   decoration: BoxDecoration(
-                    color: canvasBase.withOpacity(0.6),
+                    color: canvasBase.withValues(alpha: 0.6),
                     borderRadius: BorderRadius.circular(8),
-                    border: Border.all(color: successColor.withOpacity(0.3)),
+                    border: Border.all(color: successColor.withValues(alpha: 0.3)),
                   ),
                   child: Icon(course.icon, size: 20, color: successColor),
                 ),

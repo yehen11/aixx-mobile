@@ -1,8 +1,8 @@
-/// Learner progress through one module's steps.
-/// Shared by:
-///   GET  /courses/{slug}/modules/{i}/lesson            -> data.steps (null without a token)
-///   POST /courses/{slug}/modules/{i}/steps/{step}/complete -> data
-/// Keys follow Load-Control-Mobile-API-Samples.docx exactly.
+// Learner progress through one module's steps.
+// Shared by:
+//   GET  /courses/{slug}/modules/{i}/lesson            -> data.steps (null without a token)
+//   POST /courses/{slug}/modules/{i}/steps/{step}/complete -> data
+// Keys follow Load-Control-Mobile-API-Samples.docx exactly.
 
 /// Step names the backend uses. Only learn, check, scenario and review can be
 /// completed from the app. 'assess' completes itself when the module quiz is

@@ -35,7 +35,7 @@ abstract class IModuleQuizAttemptApi {
   Future<Response> getAttempt(int attemptId);
 
   /// POST /module-quiz/attempts/{id}/submit
-  /// Body: {"answers": {"<question_id>": "<option letter>", ...}}
+  /// Body: `{"answers": {"<question_id>": "<option letter>", ...}}`
   /// The keys are question ids (inferred from the doc sample, to be
   /// confirmed on the dev server). Ids that are not part of the attempt
   /// come back in `ignored_question_ids`. Submitting a completed attempt

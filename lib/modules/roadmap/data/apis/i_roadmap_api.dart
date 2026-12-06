@@ -25,13 +25,13 @@ abstract class IRoadmapApi {
   Future<Response> getRoadmap();
 
   /// POST /roadmap
-  /// Body: {"destination": "<name or search text>", "hours_per_week": <n>}
+  /// Body: `{"destination": "<name or search text>", "hours_per_week": <n>}`
   /// `destination` is text matched to a destination (the sample uses
   /// "load control"), not an id. Answers 201 with the new roadmap.
   Future<Response> createRoadmap(String destination, num hoursPerWeek);
 
   /// PATCH /roadmap/load
-  /// Body: {"hours_per_week": <n>}
+  /// Body: `{"hours_per_week": <n>}`
   /// Returns the roadmap with the new load.
   Future<Response> updateLoad(num hoursPerWeek);
 

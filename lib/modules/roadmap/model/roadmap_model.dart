@@ -1,21 +1,21 @@
-/// Models for the study roadmap (destination + weekly hours).
-///
-/// Source: AIXX-Mobile-API-Complete-List.docx (3 Dec 2026), section 10:
-///   GET    roadmap/destinations  (public)
-///   GET    roadmap               (my roadmap)
-///   POST   roadmap               {destination, hours_per_week}
-///   PATCH  roadmap/load          {hours_per_week}
-///   DELETE roadmap
-///
-/// Every sample in the doc shows a roadmap that is already 100% complete:
-/// `next` is null, and `week` and `due_date` are null on every module. So the
-/// shape of `next`, the module statuses other than "completed", and the
-/// week and due_date values of a roadmap in progress are NOT known. This
-/// model therefore:
-/// - keeps module `status` as a plain string (only "completed" is known),
-/// - keeps `week` and `due_date` nullable,
-/// - does not parse `next` at all: use [StudyRoadmap.nextModule], which finds
-///   the first module that is not completed.
+// Models for the study roadmap (destination + weekly hours).
+//
+// Source: AIXX-Mobile-API-Complete-List.docx (3 Dec 2026), section 10:
+//   GET    roadmap/destinations  (public)
+//   GET    roadmap               (my roadmap)
+//   POST   roadmap               {destination, hours_per_week}
+//   PATCH  roadmap/load          {hours_per_week}
+//   DELETE roadmap
+//
+// Every sample in the doc shows a roadmap that is already 100% complete:
+// `next` is null, and `week` and `due_date` are null on every module. So the
+// shape of `next`, the module statuses other than "completed", and the
+// week and due_date values of a roadmap in progress are NOT known. This
+// model therefore:
+// - keeps module `status` as a plain string (only "completed" is known),
+// - keeps `week` and `due_date` nullable,
+// - does not parse `next` at all: use [StudyRoadmap.nextModule], which finds
+//   the first module that is not completed.
 
 int? _asInt(dynamic v) => v is num ? v.toInt() : null;
 

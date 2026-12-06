@@ -40,7 +40,7 @@ abstract class ICertificationApi {
   Future<Response> getAttempt(int attemptId);
 
   /// POST /certification/attempts/{id}/answers
-  /// Body: {"answers": {"<question_id>": "<option letter>", ...}}
+  /// Body: `{"answers": {"<question_id>": "<option letter>", ...}}`
   /// Saves one or more answers (the keys are question ids, inferred from the
   /// doc sample, to be confirmed on the dev server). Answering again
   /// replaces the earlier answer. Returns `answered_count`.

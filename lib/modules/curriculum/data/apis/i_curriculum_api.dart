@@ -30,7 +30,7 @@ abstract class ICurriculumApi {
   Future<Response> getKnowledgeChecks(String slug, int moduleIndex);
 
   /// POST /courses/{slug}/modules/{i}/knowledge-checks/{id}/answer  (auth required)
-  /// Body: {"answer": "<free text, max 2000>"}
+  /// Body: `{"answer": "FREE_TEXT_MAX_2000"}`
   /// 404 "Knowledge check not found."
   Future<Response> answerKnowledgeCheck(
     String slug,

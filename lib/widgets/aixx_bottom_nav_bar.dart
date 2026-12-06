@@ -30,7 +30,7 @@ class AixxBottomNavBar extends StatelessWidget {
           height: 64,
           padding: const EdgeInsets.symmetric(horizontal: 12),
           decoration: BoxDecoration(
-            color: surfaceCards.withOpacity(0.8),
+            color: surfaceCards.withValues(alpha: 0.8),
             border: Border(top: BorderSide(color: glossOutline, width: 0.5)),
           ),
           child: Row(
@@ -51,7 +51,7 @@ class AixxBottomNavBar extends StatelessWidget {
                     padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
                     decoration: BoxDecoration(
                       color: isActive
-                          ? actionHighlight.withOpacity(0.1)
+                          ? actionHighlight.withValues(alpha: 0.1)
                           : Colors.transparent,
                       borderRadius: BorderRadius.circular(12),
                     ),

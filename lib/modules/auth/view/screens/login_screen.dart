@@ -146,7 +146,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
             top: -120,
             left: -80,
             child: _glow(
-              actionHighlight.withOpacity(0.2),
+              actionHighlight.withValues(alpha: 0.2),
               280,
             ),
           ),
@@ -155,7 +155,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
             bottom: -120,
             right: -80,
             child: _glow(
-              successColor.withOpacity(0.1),
+              successColor.withValues(alpha: 0.1),
               280,
             ),
           ),
@@ -348,7 +348,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
         gradient: RadialGradient(
           colors: [
             color,
-            color.withOpacity(0),
+            color.withValues(alpha: 0),
           ],
         ),
       ),

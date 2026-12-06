@@ -25,7 +25,7 @@ class CourseDetailScreen extends StatelessWidget {
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
               decoration: BoxDecoration(
-                color: canvasBase.withOpacity(0.85),
+                color: canvasBase.withValues(alpha: 0.85),
                 border: Border(bottom: BorderSide(color: glossOutline)),
               ),
               child: Row(
@@ -37,9 +37,9 @@ class CourseDetailScreen extends StatelessWidget {
                       width: 40,
                       height: 40,
                       decoration: BoxDecoration(
-                        color: Colors.white.withOpacity(0.05),
+                        color: Colors.white.withValues(alpha: 0.05),
                         shape: BoxShape.circle,
-                        border: Border.all(color: Colors.white.withOpacity(0.1)),
+                        border: Border.all(color: Colors.white.withValues(alpha: 0.1)),
                       ),
                       child: Icon(Icons.arrow_back, size: 20, color: mutedTextColor),
                     ),
@@ -90,23 +90,23 @@ class CourseDetailScreen extends StatelessWidget {
                           Positioned(
                             top: -40,
                             left: -20,
-                            child: _glowBlob(successColor.withOpacity(0.1), 200),
+                            child: _glowBlob(successColor.withValues(alpha: 0.1), 200),
                           ),
                           Positioned(
                             bottom: -20,
                             right: -20,
-                            child: _glowBlob(actionHighlight.withOpacity(0.15), 170),
+                            child: _glowBlob(actionHighlight.withValues(alpha: 0.15), 170),
                           ),
                           Container(
                             width: 80,
                             height: 80,
                             decoration: BoxDecoration(
-                              color: const Color(0xFF0E172A).withOpacity(0.9),
+                              color: const Color(0xFF0E172A).withValues(alpha: 0.9),
                               borderRadius: BorderRadius.circular(kCardRadius),
-                              border: Border.all(color: successColor.withOpacity(0.3)),
+                              border: Border.all(color: successColor.withValues(alpha: 0.3)),
                               boxShadow: [
                                 BoxShadow(
-                                  color: successColor.withOpacity(0.22),
+                                  color: successColor.withValues(alpha: 0.22),
                                   blurRadius: 28,
                                   spreadRadius: 2,
                                 ),
@@ -133,9 +133,9 @@ class CourseDetailScreen extends StatelessWidget {
                     Container(
                       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                       decoration: BoxDecoration(
-                        color: successColor.withOpacity(0.08),
+                        color: successColor.withValues(alpha: 0.08),
                         borderRadius: BorderRadius.circular(8),
-                        border: Border.all(color: successColor.withOpacity(0.25)),
+                        border: Border.all(color: successColor.withValues(alpha: 0.25)),
                       ),
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
@@ -184,10 +184,10 @@ class CourseDetailScreen extends StatelessWidget {
                     padding: const EdgeInsets.symmetric(vertical: 16),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(kCardRadius),
-                      side: BorderSide(color: actionHighlight.withOpacity(0.4)),
+                      side: BorderSide(color: actionHighlight.withValues(alpha: 0.4)),
                     ),
                     elevation: 8,
-                    shadowColor: actionHighlight.withOpacity(0.4),
+                    shadowColor: actionHighlight.withValues(alpha: 0.4),
                   ),
                   child: const Row(
                     mainAxisAlignment: MainAxisAlignment.center,
@@ -213,7 +213,7 @@ class CourseDetailScreen extends StatelessWidget {
       height: size,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        gradient: RadialGradient(colors: [color, color.withOpacity(0)]),
+        gradient: RadialGradient(colors: [color, color.withValues(alpha: 0)]),
       ),
     );
   }

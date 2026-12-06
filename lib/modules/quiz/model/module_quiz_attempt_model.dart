@@ -1,13 +1,13 @@
-/// Models for the attempt-based module quiz (structured courses).
-///
-/// Source: AIXX-Mobile-API-Complete-List.docx (3 Dec 2026), section 4:
-///   POST courses/{slug}/modules/{moduleIndex}/quiz/attempts  (start or resume)
-///   GET  courses/{slug}/modules/{moduleIndex}/quiz/attempts  (my attempts)
-///   GET  module-quiz/attempts/{id}                           (attempt detail)
-///   POST module-quiz/attempts/{id}/submit                    (submit answers)
-///
-/// Every field that the doc shows as null, or that only exists in some
-/// responses, is nullable here so a server change does not crash parsing.
+// Models for the attempt-based module quiz (structured courses).
+//
+// Source: AIXX-Mobile-API-Complete-List.docx (3 Dec 2026), section 4:
+//   POST courses/{slug}/modules/{moduleIndex}/quiz/attempts  (start or resume)
+//   GET  courses/{slug}/modules/{moduleIndex}/quiz/attempts  (my attempts)
+//   GET  module-quiz/attempts/{id}                           (attempt detail)
+//   POST module-quiz/attempts/{id}/submit                    (submit answers)
+//
+// Every field that the doc shows as null, or that only exists in some
+// responses, is nullable here so a server change does not crash parsing.
 
 Map<String, String>? _stringMap(dynamic raw) {
   if (raw is! Map) return null;
