@@ -34,9 +34,9 @@ class CourseContentsScreen extends ConsumerWidget {
       backgroundColor: canvasBase,
       body: Stack(
         children: [
-          Positioned(top: -100, right: -100, child: _glowBlob(actionHighlight.withOpacity(0.08), 260)),
-          Positioned(top: 220, left: -100, child: _glowBlob(successColor.withOpacity(0.08), 220)),
-          Positioned(bottom: 60, left: -60, child: _glowBlob(actionHighlight.withOpacity(0.08), 220)),
+          Positioned(top: -100, right: -100, child: _glowBlob(actionHighlight.withValues(alpha: 0.08), 260)),
+          Positioned(top: 220, left: -100, child: _glowBlob(successColor.withValues(alpha: 0.08), 220)),
+          Positioned(bottom: 60, left: -60, child: _glowBlob(actionHighlight.withValues(alpha: 0.08), 220)),
 
           SafeArea(
             child: Column(
@@ -44,7 +44,7 @@ class CourseContentsScreen extends ConsumerWidget {
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
                   decoration: BoxDecoration(
-                    color: canvasBase.withOpacity(0.8),
+                    color: canvasBase.withValues(alpha: 0.8),
                     border: Border(bottom: BorderSide(color: glossOutline)),
                   ),
                   child: Row(
@@ -56,7 +56,7 @@ class CourseContentsScreen extends ConsumerWidget {
                           width: 40,
                           height: 40,
                           decoration: BoxDecoration(
-                            color: Colors.white.withOpacity(0.04),
+                            color: Colors.white.withValues(alpha: 0.04),
                             shape: BoxShape.circle,
                             border: Border.all(color: glossOutline),
                           ),
@@ -131,7 +131,7 @@ class CourseContentsScreen extends ConsumerWidget {
     gradient: LinearGradient(
       begin: Alignment.bottomCenter,
       end: Alignment.topCenter,
-      colors: [canvasBase, canvasBase.withOpacity(0.0)],
+      colors: [canvasBase, canvasBase.withValues(alpha: 0.0)],
     ),
   ),
   child: Column(
@@ -153,10 +153,10 @@ class CourseContentsScreen extends ConsumerWidget {
             foregroundColor: Colors.white,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(kCardRadius),
-              side: BorderSide(color: Colors.white.withOpacity(0.1)),
+              side: BorderSide(color: Colors.white.withValues(alpha: 0.1)),
             ),
             elevation: 10,
-            shadowColor: actionHighlight.withOpacity(0.45),
+            shadowColor: actionHighlight.withValues(alpha: 0.45),
           ),
           child: const Row(
             mainAxisAlignment: MainAxisAlignment.center,
@@ -214,7 +214,7 @@ class CourseContentsScreen extends ConsumerWidget {
       height: size,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        gradient: RadialGradient(colors: [color, color.withOpacity(0)]),
+        gradient: RadialGradient(colors: [color, color.withValues(alpha: 0)]),
       ),
     );
   }
@@ -244,9 +244,9 @@ class _ModuleTile extends StatelessWidget {
               width: 32,
               height: 32,
               decoration: BoxDecoration(
-                color: successColor.withOpacity(0.1),
+                color: successColor.withValues(alpha: 0.1),
                 shape: BoxShape.circle,
-                border: Border.all(color: successColor.withOpacity(0.3)),
+                border: Border.all(color: successColor.withValues(alpha: 0.3)),
               ),
               child: Center(
                 child: module.isCompleted

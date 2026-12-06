@@ -244,7 +244,7 @@ class _QuizSessionScreenState extends ConsumerState<QuizSessionScreen> {
                                     padding: const EdgeInsets.all(16),
                                     decoration: BoxDecoration(
                                       color: isSelected
-                                          ? actionHighlight.withOpacity(0.1)
+                                          ? actionHighlight.withValues(alpha: 0.1)
                                           : surfaceCards,
                                       borderRadius:
                                           BorderRadius.circular(kCardRadius),

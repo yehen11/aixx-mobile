@@ -450,7 +450,7 @@ class _FinalAssessmentScreenState extends ConsumerState<FinalAssessmentScreen> {
                       child: Container(
                         padding: const EdgeInsets.all(16),
                         decoration: BoxDecoration(
-                          color: isSelected ? actionHighlight.withOpacity(0.1) : surfaceCards,
+                          color: isSelected ? actionHighlight.withValues(alpha: 0.1) : surfaceCards,
                           borderRadius: BorderRadius.circular(kCardRadius),
                           border: Border.all(
                             color: isSelected ? actionHighlight : glossOutline,

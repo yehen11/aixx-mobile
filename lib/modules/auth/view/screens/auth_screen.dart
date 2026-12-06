@@ -129,12 +129,12 @@ context.go(
           Positioned(
             top: -120,
             left: -80,
-            child: _glow(actionHighlight.withOpacity(0.2), 280),
+            child: _glow(actionHighlight.withValues(alpha: 0.2), 280),
           ),
           Positioned(
             bottom: -120,
             right: -80,
-            child: _glow(successColor.withOpacity(0.1), 280),
+            child: _glow(successColor.withValues(alpha: 0.1), 280),
           ),
           SafeArea(
             child: SingleChildScrollView(
@@ -333,7 +333,7 @@ context.go(
       height: size,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        gradient: RadialGradient(colors: [color, color.withOpacity(0)]),
+        gradient: RadialGradient(colors: [color, color.withValues(alpha: 0)]),
       ),
     );
   }

@@ -179,7 +179,7 @@ class _OtpScreenState extends ConsumerState<OtpScreen> {
             top: -120,
             left: -80,
             child: _glow(
-              actionHighlight.withOpacity(0.2),
+              actionHighlight.withValues(alpha: 0.2),
               280,
             ),
           ),
@@ -187,7 +187,7 @@ class _OtpScreenState extends ConsumerState<OtpScreen> {
             bottom: -120,
             right: -80,
             child: _glow(
-              successColor.withOpacity(0.1),
+              successColor.withValues(alpha: 0.1),
               280,
             ),
           ),
@@ -258,7 +258,7 @@ class _OtpScreenState extends ConsumerState<OtpScreen> {
                           counterText: '',
                           hintText: '••••••',
                           hintStyle: TextStyle(
-                            color: mutedTextColor.withOpacity(0.5),
+                            color: mutedTextColor.withValues(alpha: 0.5),
                           ),
                           filled: true,
                           fillColor: canvasBase,
@@ -394,7 +394,7 @@ class _OtpScreenState extends ConsumerState<OtpScreen> {
       decoration: BoxDecoration(
         shape: BoxShape.circle,
         gradient: RadialGradient(
-          colors: [color, color.withOpacity(0)],
+          colors: [color, color.withValues(alpha: 0)],
         ),
       ),
     );

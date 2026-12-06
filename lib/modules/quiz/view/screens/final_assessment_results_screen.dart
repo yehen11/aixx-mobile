@@ -42,8 +42,8 @@ class FinalAssessmentResultsScreen extends StatelessWidget {
                 height: 120,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  color: resultColor.withOpacity(0.1),
-                  border: Border.all(color: resultColor.withOpacity(0.3), width: 2),
+                  color: resultColor.withValues(alpha: 0.1),
+                  border: Border.all(color: resultColor.withValues(alpha: 0.3), width: 2),
                 ),
                 child: Center(
                   child: Text(
@@ -79,7 +79,7 @@ class FinalAssessmentResultsScreen extends StatelessWidget {
                   decoration: BoxDecoration(
                     color: surfaceCards,
                     borderRadius: BorderRadius.circular(kCardRadius),
-                    border: Border.all(color: successColor.withOpacity(0.3)),
+                    border: Border.all(color: successColor.withValues(alpha: 0.3)),
                   ),
                   child: Row(
                     children: [
@@ -124,7 +124,7 @@ class FinalAssessmentResultsScreen extends StatelessWidget {
                     decoration: BoxDecoration(
                       color: surfaceCards,
                       borderRadius: BorderRadius.circular(kCardRadius),
-                      border: Border.all(color: errorColor.withOpacity(0.3)),
+                      border: Border.all(color: errorColor.withValues(alpha: 0.3)),
                     ),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -143,7 +143,7 @@ class FinalAssessmentResultsScreen extends StatelessWidget {
                           width: double.infinity,
                           padding: const EdgeInsets.all(12),
                           decoration: BoxDecoration(
-                            color: errorColor.withOpacity(0.08),
+                            color: errorColor.withValues(alpha: 0.08),
                             borderRadius: BorderRadius.circular(8),
                           ),
                           child: Row(

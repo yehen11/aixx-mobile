@@ -67,8 +67,8 @@ class ModuleResultsScreen extends ConsumerWidget {
                 height: 120,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  color: resultColor.withOpacity(0.1),
-                  border: Border.all(color: resultColor.withOpacity(0.3), width: 2),
+                  color: resultColor.withValues(alpha: 0.1),
+                  border: Border.all(color: resultColor.withValues(alpha: 0.3), width: 2),
                 ),
                 child: Center(
                   child: Text(
@@ -106,7 +106,7 @@ class ModuleResultsScreen extends ConsumerWidget {
                       decoration: BoxDecoration(
                         color: surfaceCards,
                         borderRadius: BorderRadius.circular(kCardRadius),
-                        border: Border.all(color: errorColor.withOpacity(0.3)),
+                        border: Border.all(color: errorColor.withValues(alpha: 0.3)),
                       ),
                       child: Text(
                         item.explanation ?? 'No explanation provided.',

@@ -1,10 +1,10 @@
-/// GET  /courses/{slug}/modules/{i}/knowledge-checks
-/// POST /courses/{slug}/modules/{i}/knowledge-checks/{id}/answer
-/// Keys follow Load-Control-Mobile-API-Samples.docx exactly.
-///
-/// Knowledge checks are free text and are NOT scored. After the learner
-/// answers, the API returns a suggested_answer to compare with. The step
-/// 'check' still returns 422 until every check is answered.
+// GET  /courses/{slug}/modules/{i}/knowledge-checks
+// POST /courses/{slug}/modules/{i}/knowledge-checks/{id}/answer
+// Keys follow Load-Control-Mobile-API-Samples.docx exactly.
+//
+// Knowledge checks are free text and are NOT scored. After the learner
+// answers, the API returns a suggested_answer to compare with. The step
+// 'check' still returns 422 until every check is answered.
 
 class KnowledgeCheckModel {
   final int id;

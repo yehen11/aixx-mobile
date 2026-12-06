@@ -220,7 +220,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                       child: CircleAvatar(
                         radius: 28,
                         backgroundColor: selected
-                            ? actionHighlight.withOpacity(0.15)
+                            ? actionHighlight.withValues(alpha: 0.15)
                             : canvasBase,
                         child: Icon(
                           _avatarIcons[i],
@@ -371,12 +371,12 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                                     ),
                                     decoration: BoxDecoration(
                                       color: actionHighlight
-                                          .withOpacity(0.1),
+                                          .withValues(alpha: 0.1),
                                       borderRadius:
                                           BorderRadius.circular(8),
                                       border: Border.all(
                                         color: actionHighlight
-                                            .withOpacity(0.3),
+                                            .withValues(alpha: 0.3),
                                       ),
                                     ),
                                     child: Row(
@@ -681,7 +681,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                   onPressed: () => _confirmLogout(),
                   style: OutlinedButton.styleFrom(
                     padding: const EdgeInsets.symmetric(vertical: 14),
-                    side: BorderSide(color: errorColor.withOpacity(0.4)),
+                    side: BorderSide(color: errorColor.withValues(alpha: 0.4)),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(kCardRadius),
                     ),

@@ -1,6 +1,6 @@
-/// GET /courses/{slug}/curriculum
-/// Keys follow Load-Control-Mobile-API-Samples.docx exactly.
-/// passed / best_score on a module are null when no token is sent.
+// GET /courses/{slug}/curriculum
+// Keys follow Load-Control-Mobile-API-Samples.docx exactly.
+// passed / best_score on a module are null when no token is sent.
 
 class CurriculumPathwayModel {
   final String slug;

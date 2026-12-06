@@ -72,7 +72,7 @@ class _GlassTextFieldState extends State<GlassTextField> {
             boxShadow: _isFocused
                 ? [
                     BoxShadow(
-                      color: actionHighlight.withOpacity(0.2),
+                      color: actionHighlight.withValues(alpha: 0.2),
                       blurRadius: 0,
                       spreadRadius: 4,
                     ),
